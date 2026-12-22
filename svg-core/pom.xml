@@ -84,13 +84,6 @@
     </properties>
 
     <dependencies>
-        <dependency>
-            <groupId>org.apache.ant</groupId>
-            <artifactId>ant</artifactId>
-            <version>1.10.13</version>
-            <optional>true</optional>
-        </dependency>
-        
         <!--
 		<dependency>
 			<groupId>org.sonatype.central</groupId>
@@ -119,8 +112,10 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.2.0</version>
+                <version>3.10.1</version>
 			    <configuration>
+			    	<show>protected</show>
+			    	<!--<failOnError>false</failOnError>-->
 			        <doclint>all,-missing</doclint>
 			    </configuration>                
                 <executions>

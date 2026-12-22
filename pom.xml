@@ -16,6 +16,7 @@
     <modules>
         <module>svg-core</module>
         <module>svg-example</module>
+        <module>svg-ant-entensions</module>
     </modules>
     
 
