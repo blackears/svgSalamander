@@ -25,3 +25,6 @@
 **/.idea/
 /gpg
 /.project
+/svg-core-testing/.classpath
+/svg-core-testing/.project
+/svg-core-testing/.settings
