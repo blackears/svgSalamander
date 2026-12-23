@@ -320,8 +320,20 @@ public class SVGRoot extends Group
         {
             xform.setToIdentity();
             xform.setToTranslation(targetViewport.x, targetViewport.y);
-            xform.scale(targetViewport.width, targetViewport.height);
-            xform.scale(1 / viewBox.width, 1 / viewBox.height);
+            if (parAlignX == PA_X_NONE)
+            {
+                xform.scale(targetViewport.width, targetViewport.height);
+                xform.scale(1 / viewBox.width, 1 / viewBox.height);
+            }
+            else
+            {
+                double scaleX = targetViewport.width / (double)viewBox.width;
+                double scaleY = targetViewport.height / (double)viewBox.height;
+                double scale = parSpecifier == PS_MEET ? Math.min(scaleX, scaleY) : Math.max(scaleX, scaleY);
+                xform.translate((targetViewport.width - viewBox.width * scale) * (parAlignX - PA_X_MIN) / 2,
+                        (targetViewport.height - viewBox.height * scale) * (parAlignY - PA_Y_MIN) / 2);
+                xform.scale(scale, scale);
+            }
             xform.translate(-viewBox.x, -viewBox.y);
         }
         

@@ -154,6 +154,14 @@ abstract public class ShapeElement extends RenderableElement
                 fillPaint = handleCurrentColor(styleAttrib);
                 if (fillPaint == null)
                 {
+                    String fillValue = styleAttrib.getStringValue();
+                    int urlEnd = fillValue.indexOf(')');
+                    boolean hasFallback = fillValue.startsWith("url(") && urlEnd != -1
+                            && !fillValue.substring(urlEnd + 1).trim().isEmpty();
+                    if (hasFallback)
+                    {
+                        styleAttrib.setStringValue(fillValue.substring(0, urlEnd + 1));
+                    }
                     URI uri = styleAttrib.getURIValue(getXMLBase());
                     if (uri != null)
                     {
@@ -161,7 +169,7 @@ abstract public class ShapeElement extends RenderableElement
                         AffineTransform xform = g.getTransform();
 
                         SVGElement ele = diagram.getUniverse().getElement(uri);
-                        if (ele != null)
+                        if (ele instanceof FillElement)
                         {
                             try {
                                 fillPaint = ((FillElement)ele).getPaint(bounds, xform);
@@ -169,6 +177,11 @@ abstract public class ShapeElement extends RenderableElement
                                 throw new SVGException(e);
                             }
                         }
+                    }
+                    if (fillPaint == null && hasFallback)
+                    {
+                        styleAttrib.setStringValue(fillValue.substring(urlEnd + 1).trim());
+                        fillPaint = handleCurrentColor(styleAttrib);
                     }
                 }
             }
