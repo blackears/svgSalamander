@@ -6,7 +6,7 @@
     <parent>
         <groupId>io.github.blackears</groupId>
         <artifactId>svg-salamander-parent</artifactId>
-        <version>1.1.5.6-SNAPSHOT</version>
+        <version>1.1.5.6</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
