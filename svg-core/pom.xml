@@ -7,7 +7,7 @@
     <parent>
         <groupId>io.github.blackears</groupId>
         <artifactId>svg-salamander-parent</artifactId>
-        <version>1.1.5.6</version>
+        <version>1.1.5.6-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -113,7 +113,6 @@
                 <version>3.10.1</version>
 			    <configuration>
 			    	<show>protected</show>
-			    	<!--<failOnError>false</failOnError>-->
 			        <doclint>all,-missing</doclint>
 			    </configuration>                
                 <executions>
@@ -167,6 +166,15 @@
                     </archive>
                 </configuration>
             </plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-release-plugin</artifactId>
+				<version>3.1.1</version>
+				<configuration>
+					<autoVersionSubmodules>true</autoVersionSubmodules>
+				</configuration>
+			</plugin>
             
 			<plugin>
 				<groupId>org.sonatype.central</groupId>
@@ -177,7 +185,7 @@
 					<publishingServerId>central</publishingServerId>
 				</configuration>
 			</plugin>
-            <!--
+			<!--
             <plugin>
                 <groupId>org.sonatype.plugins</groupId>
                 <artifactId>nexus-staging-maven-plugin</artifactId>
