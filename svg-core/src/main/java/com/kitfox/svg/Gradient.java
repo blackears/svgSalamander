@@ -41,6 +41,7 @@ import java.awt.geom.AffineTransform;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -193,14 +194,26 @@ abstract public class Gradient extends FillElement
             stopFractions[idx] = stop.offset;
             idx++;
         }
-        
     }
     
     public float[] getStopFractions()
     {
         if (stopRef != null)
         {
-            Gradient grad = (Gradient) diagram.getUniverse().getElement(stopRef);
+            Gradient grad = (Gradient)diagram.getUniverse().getElement(stopRef);
+            HashSet<Gradient> skippedGradients = new HashSet<Gradient>();
+            
+            // Follow links to ensure there are no cycles 
+            while (grad.stopRef != null) 
+            {
+                skippedGradients.add(grad);
+                
+            	grad = (Gradient)diagram.getUniverse().getElement(grad.stopRef);
+            	if (skippedGradients.contains(grad))
+            	{
+            		return new float[]{0, 1};
+            	}
+            }
             return grad.getStopFractions();
         }
 
@@ -219,6 +232,20 @@ abstract public class Gradient extends FillElement
         if (stopRef != null)
         {
             Gradient grad = (Gradient) diagram.getUniverse().getElement(stopRef);
+            HashSet<Gradient> skippedGradients = new HashSet<Gradient>();
+            
+            // Follow links to ensure there are no cycles 
+            while (grad.stopRef != null) 
+            {
+                skippedGradients.add(grad);
+                
+            	grad = (Gradient)diagram.getUniverse().getElement(grad.stopRef);
+            	if (skippedGradients.contains(grad))
+            	{
+            		return new Color[]{Color.BLACK, Color.WHITE};
+            	}
+            }
+            
             return grad.getStopColors();
         }
 
