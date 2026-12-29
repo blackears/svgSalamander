@@ -35,9 +35,9 @@
     </developers>
 
     <scm>
-        <url>https://github.com/blackears/svgSalamander/tree/master/svg-ant-extensions</url>
-        <connection>scm:git:git://github.com/blackears/svgSalamander.git</connection>
-        <developerConnection>scm:git:ssh://github.com:blackears/svgSalamander.git</developerConnection>
+        <connection>scm:git:git@github.com:blackears/svgSalamander.git</connection>
+        <developerConnection>scm:git:git@github.com:blackears/svgSalamander.git</developerConnection>
+        <url>scm:git:git@github.com:blackears/svgSalamander.git</url>
     </scm>
 
 

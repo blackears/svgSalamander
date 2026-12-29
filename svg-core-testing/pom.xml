@@ -34,9 +34,9 @@
     </developers>
 
     <scm>
-        <connection>scm:git:git://github.com/blackears/svgSalamander.git</connection>
-        <developerConnection>scm:git:ssh://github.com:blackears/svgSalamander.git</developerConnection>
-        <url>https://github.com/blackears/svgSalamander/tree/master/svg-examples</url>
+        <connection>scm:git:git@github.com:blackears/svgSalamander.git</connection>
+        <developerConnection>scm:git:git@github.com:blackears/svgSalamander.git</developerConnection>
+        <url>scm:git:git@github.com:blackears/svgSalamander.git</url>
     </scm>
 
     <properties>
@@ -58,12 +58,61 @@
             </testResource>
         </testResources>
     </build>
+    
     <dependencies>
         <dependency>
-            <!--<groupId>${project.groupId}</groupId>-->
             <groupId>io.github.blackears</groupId>
             <artifactId>svg-salamander</artifactId>
             <version>${project.version}</version>
         </dependency>
     </dependencies>
+    
+    
+    <profiles>
+        <profile>
+            <id>deploy</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>3.2.8</version>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <artifactId>maven-source-plugin</artifactId>
+                        <version>3.0.1</version>
+                        <executions>
+                            <execution>
+                                <id>attach-sources</id>
+                                <goals>
+                                    <goal>jar-no-fork</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <version>3.0.1</version>
+                        <executions>
+                            <execution>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+    
 </project>

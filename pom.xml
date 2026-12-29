@@ -6,6 +6,19 @@
     <packaging>pom</packaging>
     <version>1.1.5.6-SNAPSHOT</version>
     
+    <name>SVG Salamander Parent Project</name>
+    <description>Parent project for all SVG Salamander rendering engine modules.</description>
+    <url>https://github.com/blackears/svgSalamander</url>
+
+    <developers>
+        <developer>
+            <name>Mark McKay</name>
+            <email>mark@kitfox.com</email>
+            <organization>kitfox.com</organization>
+            <organizationUrl>http://www.kitfox.com</organizationUrl>
+        </developer>
+    </developers>
+        
     <licenses>
         <license>
             <name>BSD License</name>
@@ -42,7 +55,21 @@
 				    <tagNameFormat>v@{project.version}</tagNameFormat>
 				</configuration>
 			</plugin>
-			
+
+            <plugin>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>3.2.8</version>
+                <executions>
+                    <execution>
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            			
 			<plugin>
 				<groupId>org.sonatype.central</groupId>
 				<artifactId>central-publishing-maven-plugin</artifactId>
