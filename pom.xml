@@ -21,9 +21,14 @@
     </modules>
 
     <scm>
+        <connection>scm:git:git@github.com:blackears/svgSalamander.git</connection>
+        <developerConnection>scm:git:git@github.com:blackears/svgSalamander.git</developerConnection>
+        <url>scm:git:git@github.com:blackears/svgSalamander.git</url>
+        <!--
         <connection>scm:git:git://github.com/blackears/svgSalamander.git</connection>
         <developerConnection>scm:git:ssh://github.com:blackears/svgSalamander.git</developerConnection>
         <url>https://github.com/blackears/svgSalamander/tree/master/svg-salamander-parent</url>
+        -->
     </scm>    
 
     <build>
