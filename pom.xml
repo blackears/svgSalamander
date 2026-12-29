@@ -3,7 +3,7 @@
     <groupId>io.github.blackears</groupId>
     <artifactId>svg-salamander-parent</artifactId>
     <packaging>pom</packaging>
-    <version>1.1.5.6</version>
+    <version>1.1.5.7-SNAPSHOT</version>
     
     <licenses>
         <license>
@@ -28,7 +28,7 @@
         <developerConnection>scm:git:ssh://github.com:blackears/svgSalamander.git</developerConnection>
         <url>https://github.com/blackears/svgSalamander/tree/master/svg-salamander-parent</url>
         -->
-      <tag>v1.1.5.6</tag>
+      <tag>HEAD</tag>
   </scm>    
 
     <build>
