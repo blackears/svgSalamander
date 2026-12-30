@@ -19,7 +19,7 @@ mvn release:clean
 ### create a Git tag, and bump the pom.xml to the next development -SNAPSHOT version:
 mvn release:prepare -B
 
-### If sonething goes wrong during the prepare stage, you can roll back with
+### If something goes wrong during the prepare stage, you can roll back with
 mvn release:rollback
 
 ## Perform the release
