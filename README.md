@@ -22,7 +22,7 @@ SVG Salamander is now distributed using Maven packages.  Add the `svg-salamander
 	<dependency>
 	  <groupId>io.github.blackears</groupId>
 	  <artifactId>svg-salamander</artifactId>
-	  <version>1.1.5.5</version>
+	  <version>1.1.5.6</version>
 	</dependency>
 ```
 
@@ -48,4 +48,4 @@ SVG Salamander is part of the Salamander project hosted on http://www.kitfox.com
 - [Freeplane](http://freeplane.org) - Java program for working with Mind Maps
 
 ## License
-SVG Salamander is available under two licenses.  You may choose to use either the [LGPL](www/license/license-lgpl.txt) license or the [BSD](www/license/license-bsd.txt) license - whichever is more appropriate for your project.
+SVG Salamander is available under two licenses.  You may choose to use either the [BSD](www/license/license-bsd.txt) license or the [LGPL](www/license/license-lgpl.txt) license - whichever is more appropriate for your project.
