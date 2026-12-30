@@ -200,10 +200,10 @@ public class SVGRoot extends Group
         }
         else if (viewBox != null)
         {
-            xx = viewBox.x;
+            //The viewBox origin is applied by calcViewportTransform(), so it must not offset the viewport too
+            xx = (x == null) ? 0 : StyleAttribute.convertUnitsToPixels(x.getUnits(), x.getValue());
             ww = viewBox.width;
             width = new NumberWithUnits(ww, NumberWithUnits.UT_PX);
-            x = new NumberWithUnits(xx, NumberWithUnits.UT_PX);
         }
         else
         {
@@ -228,10 +228,9 @@ public class SVGRoot extends Group
         }
         else if (viewBox != null)
         {
-            yy = viewBox.y;
+            yy = (y == null) ? 0 : StyleAttribute.convertUnitsToPixels(y.getUnits(), y.getValue());
             hh = viewBox.height;
             height = new NumberWithUnits(hh, NumberWithUnits.UT_PX);
-            y = new NumberWithUnits(yy, NumberWithUnits.UT_PX);
         }
         else
         {
