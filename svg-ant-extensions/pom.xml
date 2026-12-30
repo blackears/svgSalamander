@@ -83,7 +83,6 @@
                 <version>3.10.1</version>
 			    <configuration>
 			    	<show>protected</show>
-			    	<!--<failOnError>false</failOnError>-->
 			        <doclint>all,-missing</doclint>
 			    </configuration>                
                 <executions>
