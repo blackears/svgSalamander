@@ -1,10 +1,9 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.blackears</groupId>
     <artifactId>svg-salamander-parent</artifactId>
     <packaging>pom</packaging>
-    <version>1.1.5.6-SNAPSHOT</version>
+    <version>1.1.5.6</version>
     
     <name>SVG Salamander Parent Project</name>
     <description>Parent project for all SVG Salamander rendering engine modules.</description>
@@ -42,7 +41,8 @@
         <developerConnection>scm:git:ssh://github.com:blackears/svgSalamander.git</developerConnection>
         <url>https://github.com/blackears/svgSalamander/tree/master/svg-salamander-parent</url>
         -->
-    </scm>    
+      <tag>v1.1.5.6</tag>
+  </scm>    
 
     <build>
         <plugins>
